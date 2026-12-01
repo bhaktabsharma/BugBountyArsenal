@@ -1,0 +1,177 @@
+# PathSift – Framework-Specific File Payload Library
+# Config files, secrets, and source code for popular frameworks and CMSes.
+
+# ── Generic .env (most critical – any framework) ──────────────────────────────
+.env
+../.env
+../../.env
+../../../.env
+../../../../.env
+../../../../../.env
+.env.local
+.env.development
+.env.production
+.env.staging
+.env.test
+.env.backup
+.env.bak
+.env.old
+.env.example
+
+# ── Laravel (PHP) ─────────────────────────────────────────────────────────────
+.env
+config/database.php
+config/app.php
+config/auth.php
+config/services.php
+config/cache.php
+config/queue.php
+config/mail.php
+storage/logs/laravel.log
+storage/logs/lumen.log
+bootstrap/cache/config.php
+bootstrap/cache/routes.php
+artisan
+composer.json
+composer.lock
+../storage/logs/laravel.log
+../../storage/logs/laravel.log
+
+# ── WordPress ────────────────────────────────────────────────────────────────
+wp-config.php
+../wp-config.php
+../../wp-config.php
+../../../wp-config.php
+wp-config.php.bak
+wp-config.php.old
+wp-config-sample.php
+wp-config.php~
+wp-config.php.save
+wp-config.php_bak
+../.wp-config.php.swp
+wp-includes/version.php
+wp-content/debug.log
+wp-content/uploads/
+xmlrpc.php
+
+# ── Joomla ───────────────────────────────────────────────────────────────────
+configuration.php
+../configuration.php
+../../configuration.php
+configuration.php.bak
+administrator/backups/
+administrator/logs/
+
+# ── Drupal ───────────────────────────────────────────────────────────────────
+sites/default/settings.php
+../sites/default/settings.php
+../../sites/default/settings.php
+sites/default/default.settings.php
+sites/default/services.yml
+
+# ── Magento ──────────────────────────────────────────────────────────────────
+app/etc/env.php
+app/etc/local.xml
+app/etc/config.php
+../app/etc/env.php
+../../app/etc/env.php
+
+# ── Django (Python) ──────────────────────────────────────────────────────────
+settings.py
+../settings.py
+../../settings.py
+local_settings.py
+config/settings.py
+myapp/settings.py
+manage.py
+db.sqlite3
+.secret_key
+
+# ── Rails (Ruby) ─────────────────────────────────────────────────────────────
+config/database.yml
+../config/database.yml
+../../config/database.yml
+config/secrets.yml
+config/credentials.yml.enc
+config/master.key
+config/application.rb
+config/environment.rb
+Gemfile
+.ruby-version
+db/schema.rb
+
+# ── Node.js ───────────────────────────────────────────────────────────────────
+package.json
+package-lock.json
+.npmrc
+.nvmrc
+config/default.json
+config/production.json
+config/local.json
+server.js
+app.js
+index.js
+../config/default.json
+
+# ── Spring Boot (Java) ────────────────────────────────────────────────────────
+application.properties
+application.yml
+application-production.properties
+application-prod.yml
+config/application.properties
+src/main/resources/application.properties
+../src/main/resources/application.properties
+WEB-INF/web.xml
+WEB-INF/classes/application.properties
+
+# ── ASP.NET ──────────────────────────────────────────────────────────────────
+web.config
+../web.config
+../../web.config
+App_Data/
+bin/app.config
+connectionStrings.config
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+../appsettings.json
+
+# ── Symfony (PHP) ─────────────────────────────────────────────────────────────
+.env
+.env.local
+config/packages/doctrine.yaml
+config/packages/security.yaml
+config/packages/framework.yaml
+var/log/dev.log
+var/log/prod.log
+app/config/parameters.yml
+app/config/config.yml
+
+# ── Flask / FastAPI (Python) ──────────────────────────────────────────────────
+config.py
+../config.py
+instance/config.py
+local_config.py
+settings.py
+gunicorn.conf.py
+
+# ── CodeIgniter (PHP) ────────────────────────────────────────────────────────
+application/config/config.php
+application/config/database.php
+../application/config/database.php
+
+# ── Yii / CakePHP ────────────────────────────────────────────────────────────
+config/main.php
+app/Config/database.php
+config/database.php
+
+# ── Backup / swap files ───────────────────────────────────────────────────────
+config.php~
+config.php.bak
+config.php.old
+database.php.bak
+settings.php.bak
+.config.php.swp
+config.php.save
+#config.php
+config.php.1

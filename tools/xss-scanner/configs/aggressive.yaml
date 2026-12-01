@@ -1,0 +1,44 @@
+# Aggressive profile: higher throughput, wider payload budgets.
+# Use only where you have explicit authorization for higher request volume
+# (e.g. a private program's staging environment, or your own test lab).
+scanner:
+  timeout: 8
+  retries: 1
+  verify_tls: true
+  user_agent: "xss-scanner/0.2.0 (+authorized-security-testing)"
+
+browser:
+  enabled: true
+  browser: chromium
+  headless: true
+  screenshot_on_confirmation: true
+
+rate_limit:
+  global_rps: 20
+  host_rps: 10
+  concurrency: 10
+  browser_concurrency: 4
+
+budgets:
+  baseline: 2
+  detection: 30
+  browser_validation: 8
+  confirmation: 1
+
+detection:
+  reflected: true
+  stored: false
+  dom: false
+  blind: false
+  mutation: true
+
+waf:
+  adaptive: true
+  backoff_base_seconds: 0.5
+  backoff_max_seconds: 15.0
+
+reporting:
+  output_dir: reports
+  formats: [json, html, markdown]
+
+waf_evasion: true

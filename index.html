@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bug Bounty Arsenal</title>
+<meta name="description" content="Browser-based bug bounty analysis workbench: HTTP, JWT, API, JavaScript, crypto and reporting tools that run locally.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎯%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/themes.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+<button id="skip" class="skip" type="button">Skip to main content</button>
+<div id="app"><nav id="sb" aria-label="Tool categories"></nav>
+<div id="mn"><header><button id="mb" aria-label="Menu" aria-expanded="false" aria-controls="sb">☰</button>
+<button id="sq" class="sr"><span>Search tools…</span><kbd>Ctrl K</kbd></button>
+<button id="th" aria-label="Toggle theme">◐</button></header>
+<main id="m" tabindex="-1"></main></div></div>
+<div id="scrim" hidden></div>
+<div id="pal" hidden role="dialog" aria-modal="true" aria-label="Search tools"><div class="pb"><input id="pq" role="combobox" aria-expanded="true" aria-controls="pl" aria-autocomplete="list" aria-label="Search tools, categories, keywords" placeholder="Search tools, categories, keywords…" autocomplete="off"><div id="pl" role="listbox" aria-label="Results"></div></div></div>
+<script defer src="assets/js/core/util.js"></script>
+<script defer src="assets/js/core/el.js"></script>
+<script defer src="assets/js/storage.js"></script>
+<script defer src="assets/js/clipboard.js"></script>
+<script defer src="assets/js/idb.js"></script>
+<script defer src="assets/js/core/compare.js"></script>
+<script defer src="assets/js/core/registry.js"></script>
+<script defer src="assets/js/core/findings.js"></script>
+<script defer src="assets/js/projects.js"></script>
+<script defer src="tools/http/curl.js"></script>
+<script defer src="tools/http/workbench.js"></script>
+<script defer src="tools/http/compare.js"></script>
+<script defer src="tools/http/headers.js"></script>
+<script defer src="tools/http/errors.js"></script>
+<script defer src="tools/http/cors.js"></script>
+<script defer src="tools/http/csp.js"></script>
+<script defer src="tools/http/cache.js"></script>
+<script defer src="tools/authentication/cookies.js"></script>
+<script defer src="tools/authentication/jwt.js"></script>
+<script defer src="tools/api/json.js"></script>
+<script defer src="tools/api/xml.js"></script>
+<script defer src="tools/api/graphql.js"></script>
+<script defer src="tools/api/openapi.js"></script>
+<script defer src="tools/api/dedupe.js"></script>
+<script defer src="tools/javascript/inspector.js"></script>
+<script defer src="tools/html/resources.js"></script>
+<script defer src="tools/crypto/encoding.js"></script>
+<script defer src="tools/crypto/ciphers.js"></script>
+<script defer src="tools/crypto/entropy.js"></script>
+<script defer src="tools/crypto/stream-hash.js"></script>
+<script defer src="tools/crypto/hashing.js"></script>
+<script defer src="tools/analysis/scan-results.js"></script>
+<script defer src="tools/reporting/cvss.js"></script>
+<script defer src="tools/reporting/report.js"></script>
+<script defer src="tools/knowledge/kb.js"></script>
+<script defer src="assets/js/migrate.js"></script>
+<script defer src="assets/js/app.js"></script>
+<script defer src="assets/js/settings.js"></script>
+<script defer src="assets/js/runner.js"></script>
+<script defer src="assets/js/router.js"></script>
+<script defer src="assets/js/search.js"></script>
+<script defer src="assets/js/init.js"></script>
+</body></html>

@@ -1,0 +1,46 @@
+scanner:
+  timeout: 10
+  retries: 2
+  verify_tls: true
+  user_agent: "xss-scanner/0.2.0 (+authorized-security-testing)"
+  proxy: null   # e.g. "http://127.0.0.1:8080" to route through Burp/ZAP
+
+browser:
+  enabled: true
+  browser: chromium
+  headless: true
+  screenshot_on_confirmation: true
+
+rate_limit:
+  global_rps: 5
+  host_rps: 2
+  concurrency: 3
+  browser_concurrency: 2
+
+budgets:
+  baseline: 3
+  detection: 15
+  browser_validation: 5
+  confirmation: 2
+
+detection:
+  reflected: true
+  # Honest status: only reflected-XSS detection is implemented in this
+  # build. Stored/DOM/blind detectors are architected for (see
+  # core/models.py ParamLocation and payloads/library.py BLIND) but do not
+  # have dedicated crawl/replay logic yet — see README "Known Limitations".
+  stored: false
+  dom: false
+  blind: false
+  mutation: true   # mutation-style payloads are included in the payload library
+
+waf:
+  adaptive: true
+  backoff_base_seconds: 1.0
+  backoff_max_seconds: 30.0
+
+reporting:
+  output_dir: reports
+  formats: [json, html]
+
+waf_evasion: false

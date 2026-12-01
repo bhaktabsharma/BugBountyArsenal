@@ -1,0 +1,44 @@
+# Stealth profile: low-and-slow. Use for programs whose scope explicitly
+# requires gentle traffic (many public bug bounty programs do — check the
+# program's rules before scanning).
+scanner:
+  timeout: 15
+  retries: 3
+  verify_tls: true
+  user_agent: "xss-scanner/0.2.0 (+authorized-security-testing)"
+
+browser:
+  enabled: true
+  browser: chromium
+  headless: true
+  screenshot_on_confirmation: true
+
+rate_limit:
+  global_rps: 1
+  host_rps: 0.5
+  concurrency: 1
+  browser_concurrency: 1
+
+budgets:
+  baseline: 3
+  detection: 8
+  browser_validation: 3
+  confirmation: 2
+
+detection:
+  reflected: true
+  stored: false
+  dom: false
+  blind: false
+  mutation: true
+
+waf:
+  adaptive: true
+  backoff_base_seconds: 3.0
+  backoff_max_seconds: 60.0
+
+reporting:
+  output_dir: reports
+  formats: [json, html]
+
+waf_evasion: false

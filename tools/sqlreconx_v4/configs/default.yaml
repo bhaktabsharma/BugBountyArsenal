@@ -1,0 +1,67 @@
+# SQLReconX v3 — Default Configuration
+# Edit this file to customise scan behaviour
+
+timeout: 10.0
+retries: 3
+user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+verify_ssl: true
+follow_redirects: false
+
+# proxy: "http://127.0.0.1:8080"   # Uncomment to route through Burp Suite
+# cookies: "session=abc123"
+# extra_headers: '{"Authorization": "Bearer TOKEN"}'
+
+rate_limit:
+  global_rps: 10.0
+  host_rps: 2.0
+  concurrency: 5
+
+budgets:
+  baseline: 3
+  detection: 15
+  confirmation: 25
+  verification: 40
+
+detection:
+  error_based: true
+  boolean: true
+  time_based: true
+  union: true
+  stacked: true
+  oob: false              # Requires a Burp Collaborator URL
+  second_order: true
+  header_injection: true
+  json_injection: true
+  xml_injection: true
+  post_body: true
+
+waf:
+  adaptive: true
+  detection_threshold: 0.7
+  bypass_mode: true
+
+crawl:
+  enabled: true
+  max_depth: 2
+  max_params: 50
+  include_headers: true
+
+extraction:
+  enabled: false          # Set to true to enumerate DB after detection
+  db_enum: true
+  table_enum: true
+  column_enum: true
+  data_dump: false        # Enable with caution — dumps actual rows
+  max_rows: 10
+
+oob:
+  provider: burp_collaborator
+  # burp_collaborator_url: "https://your-collaborator.net"
+  poll_interval: 10
+  local_port: 8888
+
+reporting:
+  formats:
+    - json
+    - html
+  output_dir: ./reports

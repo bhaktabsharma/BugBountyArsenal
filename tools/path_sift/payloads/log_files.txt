@@ -1,0 +1,83 @@
+# PathSift – Log File LFI Targets
+# Log files are useful for log-poisoning attacks (inject PHP into UA then include log).
+# Also useful for information disclosure on their own.
+
+# ── Apache access logs ────────────────────────────────────────────────────────
+/var/log/apache/access.log
+/var/log/apache2/access.log
+/var/log/httpd/access_log
+/usr/local/apache/log/access_log
+/usr/local/apache2/log/access_log
+/usr/local/apache2/logs/access_log
+/opt/lampp/logs/access_log
+/home/user/logs/access_log
+
+# ── Apache error logs ─────────────────────────────────────────────────────────
+/var/log/apache/error.log
+/var/log/apache2/error.log
+/var/log/httpd/error_log
+/usr/local/apache/log/error_log
+/usr/local/apache2/log/error_log
+
+# ── Nginx logs ────────────────────────────────────────────────────────────────
+/var/log/nginx/access.log
+/var/log/nginx/error.log
+/usr/local/nginx/logs/access.log
+/usr/local/nginx/logs/error.log
+
+# ── System authentication logs ────────────────────────────────────────────────
+/var/log/auth.log
+/var/log/secure
+/var/log/sshd.log
+/var/log/faillog
+/var/log/btmp
+
+# ── Mail logs (can contain auth tokens) ──────────────────────────────────────
+/var/log/mail.log
+/var/log/mail.err
+/var/log/maillog
+/var/log/sendmail.log
+/var/log/postfix/
+
+# ── FTP logs ─────────────────────────────────────────────────────────────────
+/var/log/vsftpd.log
+/var/log/proftpd/proftpd.log
+/var/log/pure-ftpd/pure-ftpd.log
+
+# ── System logs ───────────────────────────────────────────────────────────────
+/var/log/syslog
+/var/log/messages
+/var/log/kern.log
+/var/log/dmesg
+/var/log/cron
+/var/log/lastlog
+/var/log/wtmp
+
+# ── PHP error log (may expose file paths, DB creds) ──────────────────────────
+/var/log/php_errors.log
+/var/log/php/error.log
+/usr/local/apache2/logs/php_error.log
+/tmp/php_errors.log
+/var/php/logs/error.log
+
+# ── Application logs ─────────────────────────────────────────────────────────
+/var/log/app.log
+/var/log/application.log
+/opt/app/logs/app.log
+/home/app/logs/app.log
+/srv/logs/app.log
+
+# ── Tomcat logs ──────────────────────────────────────────────────────────────
+/opt/tomcat/logs/catalina.out
+/var/log/tomcat/catalina.out
+/usr/local/tomcat/logs/catalina.out
+/opt/tomcat9/logs/catalina.out
+
+# ── Windows IIS logs ─────────────────────────────────────────────────────────
+c:\windows\system32\logfiles\w3svc1\
+c:\inetpub\logs\logfiles\w3svc1\
+c:\windows\iis.log
+
+# ── /proc as log source ───────────────────────────────────────────────────────
+/proc/self/fd/2
+/proc/self/fd/1

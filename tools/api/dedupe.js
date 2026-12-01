@@ -1,0 +1,5 @@
+"use strict";
+// General-purpose line cleanup. Deliberately not an extractor: it never searches text for URLs, hosts, emails or addresses.
+const DEDUPE={sorted:{l:'Unique lines, sorted',f:s=>uniq(lines(s)).sort().join('\n')},order:{l:'Unique lines, original order',f:s=>uniq(lines(s)).join('\n')},
+count:{l:'Count occurrences (most frequent first)',f:s=>{const c=new Map();lines(s).forEach(x=>c.set(x,(c.get(x)||0)+1));return[...c].sort((a,b)=>b[1]-a[1]||(a[0]<b[0]?-1:1)).map(([k,n])=>n+'\t'+k).join('\n')}}};
+add('dedupe','api','Line Deduplicator','Remove duplicate lines, sort them, or count how often each line occurs. Blank lines are dropped and whitespace around lines is trimmed.',(s,v)=>(DEDUPE[v.mode]||DEDUPE.sorted).f(s)||'No lines.',{fields:[{id:'mode',label:'Operation',type:'select',options:Object.entries(DEDUPE).map(([v,e])=>({v,l:e.l}))}],ex:'b\na\nb\nc\na',kw:'dedupe unique sort lines count duplicates',note:'Works on the text you paste. Lines are compared exactly (case-sensitive).'});

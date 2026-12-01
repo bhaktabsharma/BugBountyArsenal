@@ -1,0 +1,9 @@
+/* App shell: sidebar, header, main */
+#app{display:flex;height:100%}
+#sb{width:236px;flex:none;background:var(--sf);border-right:1px solid var(--bd);padding:16px 10px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+#sb .logo{font-weight:700;font-size:15px;padding:4px 10px 14px}#sb .logo i{color:var(--ye);font-style:normal}
+#sb a{padding:7px 10px;border-radius:8px;color:var(--mu);display:flex;justify-content:space-between}
+#sb a:hover,#sb a.on{background:rgba(85,175,255,.12);color:var(--tx)}#sb small{opacity:.7}
+#mn{flex:1;min-width:0;display:flex;flex-direction:column}
+header{display:flex;gap:10px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--bd);background:color-mix(in srgb,var(--sf) 80%,transparent);backdrop-filter:blur(8px)}
+main{flex:1;overflow:auto;padding:22px 24px 40px;max-width:1200px;width:100%}

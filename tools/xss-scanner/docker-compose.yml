@@ -1,0 +1,22 @@
+services:
+  vulnapp:
+    build:
+      context: ./tests/apps
+    ports:
+      - "5000:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/')"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  scanner:
+    build:
+      context: .
+    depends_on:
+      vulnapp:
+        condition: service_healthy
+    volumes:
+      - ./reports:/app/reports
+      - ./screenshots:/app/screenshots
+    command: ["http://vulnapp:5000/html_text?q=test", "--no-browser", "--config", "configs/default.yaml"]

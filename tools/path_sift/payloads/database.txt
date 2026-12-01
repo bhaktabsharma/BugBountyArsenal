@@ -1,0 +1,76 @@
+# PathSift – Database Configuration File Payload Library
+
+# ── MySQL / MariaDB ───────────────────────────────────────────────────────────
+/etc/mysql/my.cnf
+/etc/mysql/mysql.conf.d/mysqld.cnf
+/etc/mysql/mariadb.conf.d/50-server.cnf
+/etc/my.cnf
+/etc/my.cnf.d/
+/usr/etc/my.cnf
+/root/.my.cnf
+/root/.mysql_history
+/home/mysql/.my.cnf
+/var/lib/mysql/mysql/user.MYD
+/var/lib/mysql/mysql/user.frm
+/usr/local/mysql/data/mysql/user.MYD
+/usr/local/mysql/var/mysql/user.MYD
+
+# ── PostgreSQL ────────────────────────────────────────────────────────────────
+/etc/postgresql/14/main/postgresql.conf
+/etc/postgresql/14/main/pg_hba.conf
+/etc/postgresql/13/main/postgresql.conf
+/etc/postgresql/13/main/pg_hba.conf
+/etc/postgresql/12/main/postgresql.conf
+/etc/postgresql/12/main/pg_hba.conf
+/var/lib/pgsql/data/postgresql.conf
+/var/lib/pgsql/data/pg_hba.conf
+/root/.pgpass
+/home/postgres/.pgpass
+/var/lib/postgresql/.pgpass
+
+# ── MongoDB ───────────────────────────────────────────────────────────────────
+/etc/mongodb.conf
+/etc/mongod.conf
+/etc/mongos.conf
+/usr/local/etc/mongod.conf
+/usr/local/etc/mongodb.conf
+
+# ── Redis ─────────────────────────────────────────────────────────────────────
+/etc/redis/redis.conf
+/etc/redis.conf
+/usr/local/etc/redis.conf
+/var/lib/redis/dump.rdb
+
+# ── SQLite databases (web applications) ──────────────────────────────────────
+db.sqlite3
+database.db
+data.sqlite
+db/database.sqlite
+storage/database.sqlite
+../db.sqlite3
+../../db.sqlite3
+
+# ── MSSQL ────────────────────────────────────────────────────────────────────
+c:\windows\system32\sqlservr.exe
+c:\program files\microsoft sql server\mssql14.mssqlserver\mssql\data\master.mdf
+
+# ── Oracle ───────────────────────────────────────────────────────────────────
+/etc/oratab
+/u01/app/oracle/product/12.1.0/dbhome_1/network/admin/tnsnames.ora
+$ORACLE_HOME/network/admin/tnsnames.ora
+$ORACLE_HOME/network/admin/sqlnet.ora
+
+# ── Generic database config patterns ─────────────────────────────────────────
+db_config.php
+database_config.php
+../includes/db_config.php
+config/db.php
+includes/database.php
+lib/database.php
+connections.php
+db.php
+database.php
+../database.php
+../../database.php
+dbconnect.php
+dbconfig.php

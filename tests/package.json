@@ -1,0 +1,12 @@
+{
+ "private": true,
+ "description": "Dev-only tests. Not deployed.",
+ "scripts": {
+  "test": "node smoke.js && node regress.js && node workbench.test.js && node release.test.js && node browser.test.js"
+ },
+ "devDependencies": {
+  "fake-indexeddb": "^6.2.8",
+  "jsdom": "^31.0.1",
+  "puppeteer-core": "^25.19.0"
+ }
+}

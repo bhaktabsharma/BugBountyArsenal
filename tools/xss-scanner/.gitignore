@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+
+# scan artifacts — never commit real scan output, it may contain data
+# about live targets
+scan_results.db
+scan_results.db-journal
+reports/
+screenshots/*.png
+!screenshots/.gitkeep
+
+.env
+.DS_Store
+.pytest_cache/
+.mypy_cache/
+*.log

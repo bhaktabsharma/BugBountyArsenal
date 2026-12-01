@@ -1,0 +1,36 @@
+node_modules/
+tests/node_modules/
+tests/package-lock.json
+
+# Python environments & caches
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Secrets & local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Scan artifacts, runtime databases & live target recon output
+*.db
+*.db-journal
+tools/recon/
+tools/*/reports/
+tools/path_sift/pathsift_*.html
+tools/path_sift/ckpts/
+tools/sqlreconx_v4/target.txt
+tools/xss-scanner/urls.txt
+tools/bug_bounty_recon_tool/resume.cfg
+
+# Windows metadata & nested external git clone
+*:Zone.Identifier
+tools/LinkFinder/
+

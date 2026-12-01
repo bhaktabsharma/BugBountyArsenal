@@ -1,0 +1,4 @@
+https://www.trip.com/travel-guide/attraction/shanghai/shanghai-disney-resort-13412802?curr=USD&locale=en-XX&poiType=3&scene=ticket
+https://vn.trip.com/flights/Hanoi-to-Tianjin/tickets-HAN-TSN?sorttype=&ddate=2026-08-20&adate=2026-08-20&currency=USD&flighttype=d
+https://tw.trip.com/hotels/bangkok-hotel-detail-996050/the-sukosol-hotel-bangkok/?checkin=2026-07-29&city=359&module=list&link=button&from_page=list&adult=1&checkout=2026-07-30
+https://sa.trip.com/hotels/hangzhou-hotel-detail-115348682/wyndham-hangzhou-linping/?checkin=2026-07-29&city=17&module=list&link=button&from_page=list&adult=1&checkout=2026-07-30

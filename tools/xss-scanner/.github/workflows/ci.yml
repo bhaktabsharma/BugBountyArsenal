@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  ci:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # ---- Install --------------------------------------------------------
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install package and development dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          pip install pyflakes mypy
+
+      # ---- Lint -----------------------------------------------------------
+      - name: Lint (pyflakes)
+        run: |
+          python -m pyflakes src/xssscanner tests/*.py
+
+      # ---- Type check -----------------------------------------------------
+      - name: Type check (mypy — non-blocking, informational)
+        run: |
+          mypy src/xssscanner \
+            --ignore-missing-imports \
+            --no-strict-optional \
+            --warn-unused-ignores \
+            --show-error-codes \
+            --pretty
+        continue-on-error: true   # type errors are informational for now; remove
+                                   # once the codebase reaches full annotation coverage
+
+      # ---- Unit tests -----------------------------------------------------
+      - name: Run unit tests
+        run: |
+          pytest tests/ --ignore=tests/apps -v --tb=short
+
+      # ---- Integration tests (require the vuln app) ----------------------
+      - name: Install Flask for integration tests
+        run: pip install flask markupsafe
+
+      - name: Start vulnerable test app (background)
+        run: |
+          python tests/apps/vuln_app.py &
+          sleep 2
+          curl -f http://127.0.0.1:5000/ > /dev/null
+
+      - name: Run integration smoke test
+        run: |
+          xss-scanner scan "http://127.0.0.1:5000/html_text?q=test" \
+            --no-browser --scan-id ci-smoke --output-dir /tmp/ci-reports
+          xss-scanner status --scan-id ci-smoke
+          xss-scanner export --scan-id ci-smoke --format json --output-dir /tmp/ci-reports
+
+      # ---- Build ----------------------------------------------------------
+      - name: Build package
+        run: |
+          pip install build
+          python -m build --wheel --sdist
+          ls dist/
