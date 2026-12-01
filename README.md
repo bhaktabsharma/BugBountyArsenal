@@ -14,6 +14,8 @@ The dashboard shows both projects directly under the introduction. Each opens in
 
 | Project | Role | What it is |
 |---|---|---|
+Live site- https://bhaktabsharma.github.io/BugBountyArsenal/
+External Projects- 
 | [ReconQL](https://bhaktabsharma.github.io/ReconQL-Passive-Recon-Console/) | Featured hero ("Start With Reconnaissance") | A dedicated passive reconnaissance and Google Dorking workspace: Google, Bing and DuckDuckGo, search operators |
 | [HashHunter](https://bhaktabsharma.github.io/HashHunter/) | Secondary card | Hash analysis, cryptography and encoding toolkit |
 
