@@ -22,7 +22,7 @@ const EXPECT=['HTTP & Request Analysis','Authentication & Session Analysis','API
  ok(!ids.includes('dork')&&!ids.includes('sub')&&!A.ev("Object.hasOwn(CATS,'recon')"),'dork generator, subdomain cleaner and Reconnaissance category are gone');
  const OLD='reqb hdr cook urlp cors urle urldc hte htd b64e b64d hxe hxd une und r13 xssp sqlp sqle jwt jwtc idor jf jm jpe jdiff xmlf gqlf oapi ssrfp xxep lfip hSHA1 hSHA256 hSHA384 hSHA512 hmac hid ent md5 bin dec caesar xor fhash httpxp nucp cvss rep kb urlx urld parx mail ips jse sub dork'.split(' '),AL=A.ev('ALIASES'),RM=A.ev('REMOVED'),unres=OLD.filter(i=>!(ids.includes(i)||(AL[i]&&ids.includes(AL[i].split('/')[0]))||RM[i]));
  ok(OLD.length===58&&unres.length===0,'all 58 original tool ids still resolve (kept, aliased to a merged tool, or explained as removed) '+JSON.stringify(unres));
- ok(ids.length===31,'31 tools after cleanup plus the new analyzers (got '+ids.length+')');
+ ok(ids.length===32,'32 tools after cleanup plus the new analyzers (got '+ids.length+')');
  const NOPAY=['xssp','sqlp','idor','ssrfp','xxep','lfip','jdiff','jse'];ok(NOPAY.every(i=>!ids.includes(i)),'removed payload tools and merged duplicates are not registered');
  ok(A.ev("T.find(t=>t.id==='httpxp').cat")==='scan'&&A.ev("T.find(t=>t.id==='nucp').cat")==='scan','HTTPX and Nuclei parsers live in Scan Results & Analysis');
  const exBad=[];for(const id of ids){if(A.ev(`T.find(t=>t.id==='${id}').page!==undefined`))continue;await A.go('#/tool/'+id);const d=A.w.document,sel=d.querySelector('#m section select'),modes=sel?[...sel.options].map(o=>o.value):[null];
