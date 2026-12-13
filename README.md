@@ -1,5 +1,9 @@
 # Bug Bounty Arsenal
 
+[![Live Site](https://img.shields.io/badge/Live%20Site-GitHub%20Pages-2ea44f)](https://bhaktabsharma.github.io/BugBountyArsenal/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![CI Tests](https://github.com/bhaktabsharma/BugBountyArsenal/actions/workflows/test.yml/badge.svg)](https://github.com/bhaktabsharma/BugBountyArsenal/actions/workflows/test.yml)
+
 A lightweight, browser-based toolkit for **analyzing** web security data: HTTP requests and responses, security headers, tokens and cookies, APIs, JavaScript and HTML source, scanner output and cryptographic values, plus tools to score and write up findings. It is a static site (vanilla HTML, CSS and JavaScript) with no backend, no accounts and no API keys.
 
 **Live site:** https://bhaktabsharma.github.io/BugBountyArsenal/
@@ -109,4 +113,4 @@ Issues and pull requests are welcome. Please keep to the project's scope (analys
 
 ## License
 
-No license has been selected yet. Until one is added, all rights are reserved by default. Add a `LICENSE` file once you choose one.
+MIT. See [LICENSE](LICENSE).
